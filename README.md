@@ -63,3 +63,15 @@ for group in A B C D; do
   .venv/bin/python -m eval.functionality_segmentation.evaluate --gt_dir cache/official_gt --pred_dir "runs/pilot/$group/pred-160"
 done
 ```
+
+## 从检查点复核与生成完整报告
+
+以下命令从工作目录运行。若单独执行了训练，先在对应的运行目录内生成校验文件。完整任务的 `pipeline.py` 会自动生成该文件。`validate.py` 会核对哈希、检查划分、重新推理并将 AP、AP50、AP25 与已保存指标逐项比较，允许的绝对误差为 0.001 个百分点。
+
+```bash
+(cd runs/pilot && sha256sum D/best.pth > D/sha256.txt)
+bash exp/gpu.sh 4 exp/validate.py D --pilot
+.venv/bin/python exp/report.py --pilot-check --runs runs/pilot
+```
+
+四组完整训练都结束后，运行 `.venv/bin/python exp/report.py`。程序会检查实际场景编号、训练步数、日志连续性、分类别均值和最佳检查点记录，写入 `exp/results/full/summary.json` 并更新 `exp/results.md`。若从服务器复制记录到本地，可用 `--runs` 和 `--lists` 分别指定运行记录目录及官方划分目录。
