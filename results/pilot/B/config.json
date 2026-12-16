@@ -1,0 +1,34 @@
+{
+  "group": "B",
+  "seed": 42,
+  "steps": 160,
+  "train": [
+    "420673",
+    "420683",
+    "421002",
+    "421005"
+  ],
+  "val": [
+    "421254"
+  ],
+  "point_cap": 24000,
+  "voxel_m": 0.01,
+  "knn": 32,
+  "radius_m": 0.02,
+  "min_points": 10,
+  "focus_probability": 0.75,
+  "val_tile_cap": 48000,
+  "batch_size": 1,
+  "precision": "bf16 autocast, fp16 FlashAttention",
+  "torch": "2.8.0+cu128",
+  "gpu": 5,
+  "initialization": {
+    "source": "stage2",
+    "sha256": "1192df183ea845e1c04aed732c1612f1a0d57997c9630398992bede3ff2d4fb4",
+    "state": "state_dict",
+    "loaded": 221,
+    "new": [],
+    "trainable": 23050,
+    "encoder_trainable": 0
+  }
+}

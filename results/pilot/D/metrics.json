@@ -1,0 +1,276 @@
+{
+  "AP": 0.23078,
+  "AP50": 0.959357,
+  "AP25": 9.581418,
+  "per_class": {
+    "rotate": {
+      "ap": null,
+      "ap50%": null,
+      "ap25%": null
+    },
+    "key_press": {
+      "ap": 0.0,
+      "ap50%": 0.0,
+      "ap25%": 0.0
+    },
+    "tip_push": {
+      "ap": 0.0,
+      "ap50%": 0.0,
+      "ap25%": 0.0
+    },
+    "hook_pull": {
+      "ap": null,
+      "ap50%": null,
+      "ap25%": null
+    },
+    "pinch_pull": {
+      "ap": 1.1539,
+      "ap50%": 4.796783,
+      "ap25%": 47.907089
+    },
+    "hook_turn": {
+      "ap": 0.0,
+      "ap50%": 0.0,
+      "ap25%": 0.0
+    },
+    "foot_push": {
+      "ap": null,
+      "ap50%": null,
+      "ap25%": null
+    },
+    "plug_in": {
+      "ap": null,
+      "ap50%": null,
+      "ap25%": null
+    },
+    "unplug": {
+      "ap": 0.0,
+      "ap50%": 0.0,
+      "ap25%": 0.0
+    }
+  },
+  "prediction_count": {
+    "421254": 25
+  },
+  "ground_truth": [
+    {
+      "scene": "421254",
+      "label": "key_press",
+      "id": 2013,
+      "points": 458,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "key_press",
+      "id": 2014,
+      "points": 446,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "tip_push",
+      "id": 3001,
+      "points": 24,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "tip_push",
+      "id": 3015,
+      "points": 64,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5002,
+      "points": 55,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5003,
+      "points": 53,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5004,
+      "points": 57,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5005,
+      "points": 39,
+      "best_same_class_iou": 0.068592
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5006,
+      "points": 44,
+      "best_same_class_iou": 0.246269
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5007,
+      "points": 57,
+      "best_same_class_iou": 0.274038
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5008,
+      "points": 41,
+      "best_same_class_iou": 0.023529
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5009,
+      "points": 55,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5010,
+      "points": 89,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5011,
+      "points": 80,
+      "best_same_class_iou": 0.598214
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5012,
+      "points": 75,
+      "best_same_class_iou": 0.394737
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5016,
+      "points": 99,
+      "best_same_class_iou": 0.512953
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5017,
+      "points": 87,
+      "best_same_class_iou": 0.612613
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5018,
+      "points": 94,
+      "best_same_class_iou": 0.323024
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5019,
+      "points": 66,
+      "best_same_class_iou": 0.670732
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5020,
+      "points": 65,
+      "best_same_class_iou": 0.285088
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5021,
+      "points": 78,
+      "best_same_class_iou": 0.72043
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5022,
+      "points": 93,
+      "best_same_class_iou": 0.37037
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5023,
+      "points": 84,
+      "best_same_class_iou": 0.471014
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5024,
+      "points": 69,
+      "best_same_class_iou": 0.425373
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5027,
+      "points": 30,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5028,
+      "points": 20,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "pinch_pull",
+      "id": 5029,
+      "points": 29,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "hook_turn",
+      "id": 6025,
+      "points": 105,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "hook_turn",
+      "id": 6030,
+      "points": 106,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "hook_turn",
+      "id": 6031,
+      "points": 173,
+      "best_same_class_iou": 0.0
+    },
+    {
+      "scene": "421254",
+      "label": "unplug",
+      "id": 9026,
+      "points": 208,
+      "best_same_class_iou": 0.0
+    }
+  ],
+  "step": 160,
+  "group": "D"
+}

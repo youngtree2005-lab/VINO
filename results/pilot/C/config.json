@@ -1,0 +1,50 @@
+{
+  "group": "C",
+  "seed": 42,
+  "steps": 160,
+  "train": [
+    "420673",
+    "420683",
+    "421002",
+    "421005"
+  ],
+  "val": [
+    "421254"
+  ],
+  "point_cap": 24000,
+  "voxel_m": 0.01,
+  "knn": 32,
+  "radius_m": 0.02,
+  "min_points": 10,
+  "focus_probability": 0.75,
+  "val_tile_cap": 48000,
+  "batch_size": 1,
+  "precision": "bf16 autocast, fp16 FlashAttention",
+  "torch": "2.8.0+cu128",
+  "gpu": 5,
+  "initialization": {
+    "source": "stage1",
+    "sha256": "9697c0580e99edeff6303c9f2a5a0a134108cd6ab6df563857317f7185fe3995",
+    "state": "state_dict",
+    "loaded": 221,
+    "new": [
+      "decoder.pre.0.weight",
+      "decoder.pre.0.bias",
+      "decoder.pre.0.running_mean",
+      "decoder.pre.0.running_var",
+      "decoder.pre.2.weight",
+      "decoder.pre.3.weight",
+      "decoder.pre.3.bias",
+      "decoder.pre.3.running_mean",
+      "decoder.pre.3.running_var",
+      "decoder.unembed.bias",
+      "decoder.unembed.proj.weight",
+      "decoder.post.0.weight",
+      "decoder.post.0.bias",
+      "decoder.post.0.running_mean",
+      "decoder.post.0.running_var"
+    ],
+    "trainable": 94068234,
+    "encoder_trainable": 85666560
+  }
+}

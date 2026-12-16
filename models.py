@@ -7,6 +7,7 @@ import subprocess
 import sys
 from types import ModuleType
 
+import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -57,7 +58,12 @@ def initialize(group, backbone):
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     if digest != CHECKPOINTS[name]:
         raise ValueError(f"Invalid checksum for {name}: {digest}")
-    ck = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    # Volt includes a NumPy scalar for the best score. Permit only scalar dtype
+    # helpers for that hash-checked checkpoint and keep restricted loading.
+    allowed = [np._core.multiarray.scalar, np.dtype, np.dtypes.Float64DType,
+               np.dtypes.Float32DType] if group == "A" else []
+    with torch.serialization.safe_globals(allowed):
+        ck = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
     key = "ema_state_dict" if group == "A" and ck.get("ema_state_dict") else "state_dict"
     state = ck[key]
     if group == "A":
@@ -143,4 +149,3 @@ def smoke(group):
 
 if __name__ == "__main__":
     smoke(sys.argv[1])
-

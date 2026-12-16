@@ -11,4 +11,3 @@ export CUDA_VISIBLE_DEVICES
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 exec flock -n "gpu-$PHYSICAL_GPU.lock" .venv/bin/python -u "$@"
-

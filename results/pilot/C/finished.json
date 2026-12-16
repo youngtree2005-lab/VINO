@@ -1,0 +1,7 @@
+{
+  "best_step": 160,
+  "AP": 0.458937,
+  "best": "runs/pilot/C/best.pth",
+  "resume": "runs/pilot/C/last.pth",
+  "completed_steps": 160
+}

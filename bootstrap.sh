@@ -31,4 +31,3 @@ weight() {
 weight stage2 adrkruse/VINO/resolve/main/vino_indoor_stage2.pth 1192df183ea845e1c04aed732c1612f1a0d57997c9630398992bede3ff2d4fb4
 weight stage1 adrkruse/VINO/resolve/main/vino_indoor_stage1.pth 9697c0580e99edeff6303c9f2a5a0a134108cd6ab6df563857317f7185fe3995
 weight volt KadirYilmaz/Volt/resolve/main/Volt_experiments/joint_training_base/scannet200/model/model_last.pth d080506e6135c20f571b1bfaf240f97a6b88dba4825484f37ae7cd4091b2fbd8
-

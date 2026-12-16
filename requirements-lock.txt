@@ -118,3 +118,5 @@ werkzeug==3.1.9
 widgetsnbextension==4.0.16
 yapf==0.43.0
 zipp==4.1.2
+imageio==2.38.2
+opencv-python-headless==5.1.0.95

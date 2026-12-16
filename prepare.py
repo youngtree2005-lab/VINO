@@ -3,7 +3,6 @@ import argparse
 import concurrent.futures
 import importlib.util
 import json
-import os
 from pathlib import Path
 import subprocess
 import time
@@ -36,20 +35,24 @@ def raw(scene, asset):
     return RAW / scene / f"{scene}_{asset}"
 
 
-def get_file(scene, asset):
+def get_file(scene, asset, attempts=12):
     path = raw(scene, asset)
     if path.exists():
         return
     path.parent.mkdir(exist_ok=True, parents=True)
     tmp = path.with_suffix(path.suffix + ".part")
     url = f"https://cvg-data.inf.ethz.ch/scenefun3d/v1/train/{scene}/{path.name}"
-    for attempt in range(12):
+    for attempt in range(attempts):
+        if path.exists():
+            return
         cmd = ["curl", "-fsSL", "--connect-timeout", "25", "--speed-limit", "100",
                "--speed-time", "150", "-C", "-", "-o", str(tmp), url]
         result = subprocess.run(cmd)
-        if result.returncode == 0 and tmp.stat().st_size:
+        if result.returncode == 0 and tmp.stat().st_size and not path.exists():
             tmp.replace(path)
             print("downloaded", path, path.stat().st_size, flush=True)
+            return
+        if path.exists():
             return
         if result.returncode in (33, 36) and tmp.exists():
             tmp.rename(tmp.with_name(tmp.name + ".incomplete"))
@@ -134,4 +137,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
