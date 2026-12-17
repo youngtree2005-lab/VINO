@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 490" role="img" aria-labelledby="title desc">
+<title id="title">SceneFun3D Task 1 validation AP</title>
+<desc id="desc">Scores on all 30 validation scenes every 4,000 training steps. End labels show the last evaluation.</desc>
+<rect width="1050" height="490" rx="16" fill="#f9fbfd"/>
+<g font-family="Arial, sans-serif" fill="#172f46">
+<text x="42" y="45" font-weight="bold" font-size="26">SceneFun3D Task 1</text>
+<text x="1006" y="44" text-anchor="end" font-size="18">Validation AP  /  30 scenes</text>
+<path d="M76 412.0H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="418.0" text-anchor="end" font-size="17">0</text>
+<path d="M76 353.6H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="359.6" text-anchor="end" font-size="17">3</text>
+<path d="M76 295.2H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="301.2" text-anchor="end" font-size="17">6</text>
+<path d="M76 236.8H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="242.8" text-anchor="end" font-size="17">9</text>
+<path d="M76 178.4H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="184.4" text-anchor="end" font-size="17">12</text>
+<path d="M76 120.0H836" stroke="#dce4eb" stroke-width="1"/>
+<text x="54" y="126.0" text-anchor="end" font-size="17">15</text>
+<text x="76" y="444" text-anchor="middle" font-size="17">4,000</text>
+<text x="266" y="444" text-anchor="middle" font-size="17">8,000</text>
+<text x="456" y="444" text-anchor="middle" font-size="17">12,000</text>
+<text x="646" y="444" text-anchor="middle" font-size="17">16,000</text>
+<text x="836" y="444" text-anchor="middle" font-size="17">20,000</text>
+<text x="456" y="474" text-anchor="middle" font-size="16" fill="#536475">Training step</text>
+<text x="55" y="86" fill="#475569" font-size="19" font-weight="bold">A  Volt-B</text>
+<polyline fill="none" stroke="#475569" stroke-width="3.8" stroke-linejoin="round" stroke-dasharray="8 6" points="76,358.95 266,328.51 456,245.91 646,190.03 836,147.13"/>
+<rect x="71" y="353.95" width="10" height="10" stroke="#475569" stroke-width="3" fill="white"/>
+<rect x="261" y="323.51" width="10" height="10" stroke="#475569" stroke-width="3" fill="white"/>
+<rect x="451" y="240.91" width="10" height="10" stroke="#475569" stroke-width="3" fill="white"/>
+<rect x="641" y="185.03" width="10" height="10" stroke="#475569" stroke-width="3" fill="white"/>
+<rect x="831" y="142.13" width="10" height="10" stroke="#475569" stroke-width="3" fill="white"/>
+<text x="295" y="86" fill="#9a5816" font-size="19" font-weight="bold">B  Stage 2 linear</text>
+<polyline fill="none" stroke="#9a5816" stroke-width="3.8" stroke-linejoin="round" stroke-dasharray="8 6" points="76,398.74 266,399.26 456,396.85 646,392.66 836,391.79"/>
+<circle cx="76" cy="398.74" r="5.5" stroke="#9a5816" stroke-width="3" fill="white"/>
+<circle cx="266" cy="399.26" r="5.5" stroke="#9a5816" stroke-width="3" fill="white"/>
+<circle cx="456" cy="396.85" r="5.5" stroke="#9a5816" stroke-width="3" fill="white"/>
+<circle cx="646" cy="392.66" r="5.5" stroke="#9a5816" stroke-width="3" fill="white"/>
+<circle cx="836" cy="391.79" r="5.5" stroke="#9a5816" stroke-width="3" fill="white"/>
+<text x="535" y="86" fill="#2563ae" font-size="19" font-weight="bold">C  Stage 1 full</text>
+<polyline fill="none" stroke="#2563ae" stroke-width="3.8" stroke-linejoin="round" points="76,336.83 266,318.64 456,292.41 646,244.75 836,224.96"/>
+<rect x="71" y="331.83" width="10" height="10" stroke="#2563ae" stroke-width="3" fill="white"/>
+<rect x="261" y="313.64" width="10" height="10" stroke="#2563ae" stroke-width="3" fill="white"/>
+<rect x="451" y="287.41" width="10" height="10" stroke="#2563ae" stroke-width="3" fill="white"/>
+<rect x="641" y="239.75" width="10" height="10" stroke="#2563ae" stroke-width="3" fill="white"/>
+<rect x="831" y="219.96" width="10" height="10" stroke="#2563ae" stroke-width="3" fill="white"/>
+<text x="775" y="86" fill="#00745e" font-size="19" font-weight="bold">D  Stage 2 full</text>
+<polyline fill="none" stroke="#00745e" stroke-width="3.8" stroke-linejoin="round" points="76,335.37 266,321.09 456,262.09 646,232.34 836,212.16"/>
+<circle cx="76" cy="335.37" r="5.5" stroke="#00745e" stroke-width="3" fill="white"/>
+<circle cx="266" cy="321.09" r="5.5" stroke="#00745e" stroke-width="3" fill="white"/>
+<circle cx="456" cy="262.09" r="5.5" stroke="#00745e" stroke-width="3" fill="white"/>
+<circle cx="646" cy="232.34" r="5.5" stroke="#00745e" stroke-width="3" fill="white"/>
+<circle cx="836" cy="212.16" r="5.5" stroke="#00745e" stroke-width="3" fill="white"/>
+<path d="M846 147.13 L873 147.13h12" stroke="#475569" fill="none" stroke-width="1.5"/>
+<text x="898" y="153.13" font-size="19" fill="#475569" font-weight="bold">A  13.606</text>
+<path d="M846 212.16 L873 212.16h12" stroke="#00745e" fill="none" stroke-width="1.5"/>
+<text x="898" y="218.16" font-size="19" fill="#00745e" font-weight="bold">D  10.266</text>
+<path d="M846 224.96 L873 244.16h12" stroke="#2563ae" fill="none" stroke-width="1.5"/>
+<text x="898" y="250.16" font-size="19" fill="#2563ae" font-weight="bold">C  9.608</text>
+<path d="M846 391.79 L873 391.79h12" stroke="#9a5816" fill="none" stroke-width="1.5"/>
+<text x="898" y="397.79" font-size="19" fill="#9a5816" font-weight="bold">B  1.038</text>
+</g></svg>

@@ -1,8 +1,10 @@
 # VINO
 
-[四组小样本结果和失败案例](results.md) · [训练日志及逐实例指标](results/pilot)
+[完整验证结果与曲线](results/full/README.md) · [实验记录与失败案例](results.md) · [小样本训练日志](results/pilot)
 
 在 [SceneFun3D Task 1](https://scenefun3d.github.io/documentation/benchmarks/task1/) 上微调 [VINO](https://github.com/AdrianKruse/VINO)。只输入点云的 XYZ、RGB 和估计法向量，预测交互部件的类别、实例掩码和置信度。实验不依赖语言或视频模型。
+
+2026-12-17 完整实验使用官方 200 个训练场景和 30 个验证场景。VINO Stage 2 全量微调在第 20,000 步取得 **AP 10.266、AP50 19.011、AP25 32.492**。同预算下，Volt-B 的 AP 和 AP50 最高，VINO Stage 2 全量微调的 AP25 最高。全部指标均来自验证集。
 
 | 组别 | 初始化 | 可训练部分 |
 | --- | --- | --- |
@@ -75,3 +77,17 @@ bash exp/gpu.sh 4 exp/validate.py D --pilot
 ```
 
 四组完整训练都结束后，运行 `.venv/bin/python exp/report.py`。程序会检查实际场景编号、训练步数、日志连续性、分类别均值和最佳检查点记录，写入 `exp/results/full/summary.json` 并更新 `exp/results.md`。若从服务器复制记录到本地，可用 `--runs` 和 `--lists` 分别指定运行记录目录及官方划分目录。
+
+用官方命令直接复核完整验证集时，在工作目录运行以下命令。评测会在内存中展开整套实例掩码，逐组运行可降低内存峰值。
+
+```bash
+export PYTHONPATH=scenefun3d
+.venv/bin/python -m eval.functionality_segmentation.prepare_gt_val_data \
+  --data_dir raw --val_scenes_list scenefun3d/benchmark_file_lists/val_scenes.txt \
+  --out_gt_dir cache/official-full-gt
+for group in A B C D; do
+  step=$(.venv/bin/python -c 'import json, sys; print(json.load(open(sys.argv[1]))["best_step"])' "runs/full/$group/finished.json")
+  .venv/bin/python -m eval.functionality_segmentation.evaluate \
+    --gt_dir cache/official-full-gt --pred_dir "runs/full/$group/pred-$step"
+done
+```
