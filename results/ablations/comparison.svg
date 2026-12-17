@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 458" role="img" aria-labelledby="title desc">
+<title id="title">SceneFun3D Task 1 validation results</title>
+<desc id="desc">Each row uses one checkpoint selected by validation AP. A dashed vertical line shows group D. Hollow markers show step 20,000 when a different checkpoint was selected.</desc>
+<rect width="1120" height="458" rx="14" fill="#f7fafc"/>
+<g font-family="Arial, sans-serif" fill="#183249">
+<text x="30" y="38" font-size="24" font-weight="bold">SceneFun3D Task 1</text>
+<text x="1088" y="38" text-anchor="end" font-size="17">30 validation scenes  /  seed 42</text>
+<text x="30" y="82" font-size="16" font-weight="bold">Run</text>
+<text x="238" y="82" text-anchor="end" font-size="16" font-weight="bold">Step</text>
+<text x="30" y="124" font-size="18" font-weight="bold" fill="#506780">A</text>
+<text x="58" y="124" font-size="16">Volt-B</text>
+<text x="238" y="124" font-size="16" text-anchor="end">20k</text>
+<text x="30" y="173" font-size="18" font-weight="bold" fill="#0a7561">D</text>
+<text x="58" y="173" font-size="16">VINO Stage 2</text>
+<text x="238" y="173" font-size="16" text-anchor="end">20k</text>
+<text x="30" y="222" font-size="18" font-weight="bold" fill="#2359bb">E</text>
+<text x="58" y="222" font-size="16">40k</text>
+<text x="238" y="222" font-size="16" text-anchor="end">40k</text>
+<text x="30" y="271" font-size="18" font-weight="bold" fill="#b54d1b">F</text>
+<text x="58" y="271" font-size="16">decoder LR 5e-4</text>
+<text x="238" y="271" font-size="16" text-anchor="end">20k</text>
+<text x="30" y="320" font-size="18" font-weight="bold" fill="#8033ab">G</text>
+<text x="58" y="320" font-size="16">encoder LR 1e-4</text>
+<text x="238" y="320" font-size="16" text-anchor="end">16k</text>
+<text x="30" y="369" font-size="18" font-weight="bold" fill="#ab2763">H</text>
+<text x="58" y="369" font-size="16">Tversky</text>
+<text x="238" y="369" font-size="16" text-anchor="end">20k</text>
+<text x="269" y="82" font-size="18" font-weight="bold">AP</text>
+<text x="461" y="82" text-anchor="end" font-size="14" fill="#526679">0 – 20</text>
+<rect x="269" y="110" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="110" width="130.620" height="16" fill="#506780" rx="3"/>
+<text x="532" y="124" text-anchor="end" font-size="17">13.606</text>
+<rect x="269" y="159" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="159" width="98.551" height="16" fill="#0a7561" rx="3"/>
+<text x="532" y="173" text-anchor="end" font-size="17">10.266</text>
+<rect x="269" y="208" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="208" width="158.554" height="16" fill="#2359bb" rx="3"/>
+<text x="532" y="222" text-anchor="end" font-size="17">16.516</text>
+<circle cx="363.88" cy="216" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="269" y="257" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="257" width="108.952" height="16" fill="#b54d1b" rx="3"/>
+<text x="532" y="271" text-anchor="end" font-size="17">11.349</text>
+<rect x="269" y="306" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="306" width="116.830" height="16" fill="#8033ab" rx="3"/>
+<text x="532" y="320" text-anchor="end" font-size="17">12.170</text>
+<circle cx="383.95" cy="314" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="269" y="355" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="269" y="355" width="110.643" height="16" fill="#ab2763" rx="3"/>
+<text x="532" y="369" text-anchor="end" font-size="17">11.525</text>
+<path d="M367.551 95V384" stroke="#163445" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="549" y="82" font-size="18" font-weight="bold">AP50</text>
+<text x="741" y="82" text-anchor="end" font-size="14" fill="#526679">0 – 30</text>
+<rect x="549" y="110" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="110" width="133.154" height="16" fill="#506780" rx="3"/>
+<text x="812" y="124" text-anchor="end" font-size="17">20.805</text>
+<rect x="549" y="159" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="159" width="121.670" height="16" fill="#0a7561" rx="3"/>
+<text x="812" y="173" text-anchor="end" font-size="17">19.011</text>
+<rect x="549" y="208" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="208" width="172.845" height="16" fill="#2359bb" rx="3"/>
+<text x="812" y="222" text-anchor="end" font-size="17">27.007</text>
+<circle cx="659.13" cy="216" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="549" y="257" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="257" width="141.444" height="16" fill="#b54d1b" rx="3"/>
+<text x="812" y="271" text-anchor="end" font-size="17">22.101</text>
+<rect x="549" y="306" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="306" width="136.499" height="16" fill="#8033ab" rx="3"/>
+<text x="812" y="320" text-anchor="end" font-size="17">21.328</text>
+<circle cx="684.12" cy="314" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="549" y="355" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="549" y="355" width="145.612" height="16" fill="#ab2763" rx="3"/>
+<text x="812" y="369" text-anchor="end" font-size="17">22.752</text>
+<path d="M670.670 95V384" stroke="#163445" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="829" y="82" font-size="18" font-weight="bold">AP25</text>
+<text x="1021" y="82" text-anchor="end" font-size="14" fill="#526679">0 – 35</text>
+<rect x="829" y="110" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="110" width="144.095" height="16" fill="#506780" rx="3"/>
+<text x="1092" y="124" text-anchor="end" font-size="17">26.267</text>
+<rect x="829" y="159" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="159" width="178.241" height="16" fill="#0a7561" rx="3"/>
+<text x="1092" y="173" text-anchor="end" font-size="17">32.492</text>
+<rect x="829" y="208" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="208" width="187.586" height="16" fill="#2359bb" rx="3"/>
+<text x="1092" y="222" text-anchor="end" font-size="17">34.195</text>
+<circle cx="963.46" cy="216" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="829" y="257" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="257" width="174.855" height="16" fill="#b54d1b" rx="3"/>
+<text x="1092" y="271" text-anchor="end" font-size="17">31.875</text>
+<rect x="829" y="306" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="306" width="171.913" height="16" fill="#8033ab" rx="3"/>
+<text x="1092" y="320" text-anchor="end" font-size="17">31.338</text>
+<circle cx="1000.19" cy="314" r="5" stroke="#122f41" stroke-width="2" fill="white"/>
+<rect x="829" y="355" width="192" height="16" fill="#e2eaf1" rx="3"/>
+<rect x="829" y="355" width="187.446" height="16" fill="#ab2763" rx="3"/>
+<text x="1092" y="369" text-anchor="end" font-size="17">34.170</text>
+<path d="M1007.241 95V384" stroke="#163445" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="30" y="429" font-size="16" fill="#455f74">Bars show the AP-selected checkpoint. Dashed lines mark D. Open circles mark step 20k when it differs from selection.</text>
+</g></svg>

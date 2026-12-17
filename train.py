@@ -8,6 +8,7 @@ import time
 import numpy as np
 import torch
 
+from ablations import GROUPS, NEW_GROUPS, recipe, steps_for
 from evaluate import match, summarize
 from export_instances import write_scene
 from models import Segmenter, check_gpu, optimizer
@@ -42,7 +43,7 @@ def validate(model, scenes, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("group", choices=list("ABCD"))
+    ap.add_argument("group", choices=list(GROUPS))
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--steps", type=int)
     ap.add_argument("--seed", type=int, default=42)
@@ -50,7 +51,7 @@ def main():
     ap.add_argument("--name", default=None)
     args = ap.parse_args()
     check_gpu()
-    steps = args.steps or (160 if args.pilot else 20000)
+    steps = args.steps or (160 if args.pilot else steps_for(args.group))
     if steps < 21:
         raise ValueError("Use at least 21 steps for the warmup schedule")
     train, val = split_ids(args.pilot)
@@ -65,6 +66,8 @@ def main():
                   focus_probability=.75, val_tile_cap=48000, batch_size=1,
                   precision="bf16 autocast, fp16 FlashAttention", torch=str(torch.__version__),
                   gpu=int(os.environ["PHYSICAL_GPU"]))
+    if args.group in NEW_GROUPS:
+        config["ablation"] = recipe(args.group, steps)
     if (run / "config.json").exists():
         prev = json.loads((run / "config.json").read_text())
         if any(prev[k] != v for k, v in config.items() if k != "gpu"):
@@ -78,7 +81,7 @@ def main():
     config["initialization"] = model.audit
     write_json(run / "config.json", config)
     opt, sched = optimizer(model, steps)
-    # Same scene permutations, crop seeds and model initialization for C and D.
+    # Equal prefixes of the scene schedule for a fixed seed across budgets.
     gen = np.random.default_rng(args.seed)
     schedule = np.concatenate([gen.permutation(train) for _ in range((steps + len(train) - 1) // len(train))])
     start, best, best_at = 0, -1., 0
@@ -97,7 +100,7 @@ def main():
     if start < steps:
         records = [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
         log.write_text("".join(json.dumps(x) + "\n" for x in records if x["step"] <= start))
-    losses = []
+    losses, extra_losses = [], []
     last_report = time.monotonic()
     for step in range(start + 1, steps + 1):
         model.train()
@@ -112,11 +115,16 @@ def main():
         opt.step()
         sched.step()
         losses.append(loss.item())
+        if args.group == "H":
+            extra_losses.append(model.last_tversky.item())
         if step == 1 or step % (10 if args.pilot else 100) == 0 or step == steps:
             record = dict(step=step, last_scene=scene, mean_loss=float(np.mean(losses)),
                           last_grad_norm=float(norm), seconds=round(time.monotonic() - last_report, 3),
                           last_fg=int((labels > 0).sum()), lr=[g["lr"] for g in opt.param_groups],
                           peak_mib=round(torch.cuda.max_memory_allocated() / 2**20))
+            if extra_losses:
+                record["mean_tversky"] = float(np.mean(extra_losses))
+                extra_losses.clear()
             print(f"{step}/{steps} mean_loss={record['mean_loss']:.5f} "
                   f"peak={record['peak_mib']}MiB seconds={record['seconds']}")
             with log.open("a") as h:

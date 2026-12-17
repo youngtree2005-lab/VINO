@@ -11,6 +11,7 @@ import numpy as np
 import torch
 from torch import nn
 import torch.nn.functional as F
+from ablations import NEW_GROUPS, TV_WEIGHT, parameter_block, rates, tversky_loss
 
 CHECKPOINTS = {
     "stage1": "9697c0580e99edeff6303c9f2a5a0a134108cd6ab6df563857317f7185fe3995",
@@ -81,9 +82,10 @@ class Segmenter(nn.Module):
     def __init__(self, group):
         super().__init__()
         self.group = group
-        self.backbone, width, self.lovasz = official(group)
+        source = "D" if group in NEW_GROUPS else group
+        self.backbone, width, self.lovasz = official(source)
         self.head = nn.Linear(width, 10)
-        self.audit = initialize(group, self.backbone)
+        self.audit = initialize(source, self.backbone)
         if group == "B":
             self.backbone.requires_grad_(False)
         self.register_buffer("weights", torch.tensor([.1] + [1.] * 9))
@@ -104,16 +106,21 @@ class Segmenter(nn.Module):
 
     def loss(self, logits, labels):
         ce = F.cross_entropy(logits, labels, weight=self.weights, label_smoothing=.1, ignore_index=-1)
-        return ce + self.lovasz(logits, labels)
+        base = ce + self.lovasz(logits, labels)
+        if self.group == "H":
+            extra = tversky_loss(logits, labels)
+            self.last_tversky = extra.detach()
+            return base + TV_WEIGHT * extra
+        return base
 
 
 def optimizer(model, steps):
     buckets = {}
+    peaks = rates(model.group)
     for name, p in model.named_parameters():
         if not p.requires_grad:
             continue
-        enc = name.startswith("backbone.") and not name.startswith("backbone.decoder.")
-        rate = 3e-4 if model.group == "A" else 5e-5 if enc else 1e-3
+        rate = peaks[parameter_block(name)]
         wd = .05 if model.group == "A" else .1
         buckets.setdefault((rate, wd if p.ndim > 1 else 0.), []).append(p)
     optim = torch.optim.AdamW([dict(params=v, lr=k[0], weight_decay=k[1]) for k, v in buckets.items()],

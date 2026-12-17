@@ -1,10 +1,12 @@
 # VINO
 
-[完整验证结果与曲线](results/full/README.md) · [实验记录与失败案例](results.md) · [小样本训练日志](results/pilot)
+[微调消融结果与对照](results/ablations/README.md) · [消融方案与运行方法](ABLATIONS.md) · [初始四组验证结果与曲线](results/full/README.md) · [实验记录与失败案例](results.md) · [小样本训练日志](results/pilot)
 
 在 [SceneFun3D Task 1](https://scenefun3d.github.io/documentation/benchmarks/task1/) 上微调 [VINO](https://github.com/AdrianKruse/VINO)。只输入点云的 XYZ、RGB 和估计法向量，预测交互部件的类别、实例掩码和置信度。实验不依赖语言或视频模型。
 
-2026-12-17 完整实验使用官方 200 个训练场景和 30 个验证场景。VINO Stage 2 全量微调在第 20,000 步取得 **AP 10.266、AP50 19.011、AP25 32.492**。同预算下，Volt-B 的 AP 和 AP50 最高，VINO Stage 2 全量微调的 AP25 最高。全部指标均来自验证集。
+2026-12-18 完成四组消融。E 组将训练和 OneCycleLR 计划延长至 40,000 步，在 30 个验证场景上取得 **AP 16.516、AP50 27.007、AP25 34.195**。本仓库的 Volt-B 基线训练了 20,000 步。在 20,000 步预算内，VINO 各方案中 G 的 AP 最高，H 的 AP50 和 AP25 最高。[查看分数、逐类变化与复核结果](results/ablations/README.md)。
+
+2026-12-17 初始实验使用官方 200 个训练场景和 30 个验证场景。VINO Stage 2 全量微调在第 20,000 步取得 AP 10.266、AP50 19.011、AP25 32.492。以下为初始四组设置。
 
 | 组别 | 初始化 | 可训练部分 |
 | --- | --- | --- |

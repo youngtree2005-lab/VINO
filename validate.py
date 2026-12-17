@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from ablations import GROUPS
 from models import Segmenter, check_gpu
 from prepare import split_ids
 from train import validate, write_json
@@ -13,7 +14,7 @@ from train import validate, write_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=list("ABCD"))
+    parser.add_argument("group", choices=list(GROUPS))
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--sha256", help="expected SHA-256 if not available in the run directory")
     args = parser.parse_args()
@@ -35,6 +36,8 @@ def main():
     metrics = validate(model.cuda(), val, folder / "recheck")
     write_json(folder / "recheck.json", metrics)
     previous = json.loads((folder / "metrics.json").read_text())
+    if saved["step"] != previous["step"] or previous["group"] != group:
+        raise ValueError("Mismatched checkpoint and selected metrics")
     for key in ("AP", "AP50", "AP25"):
         np.testing.assert_allclose(metrics[key], previous[key], atol=.001, rtol=0.)
     print(f"Verified {group} at step {saved['step']}: {digest}")
